@@ -1,0 +1,37 @@
+MODEL:
+  input_size:
+  - 128
+  - 128
+  base_channels: 64
+  num_diffusion_steps: 4
+  sigma: 0.1
+  eval_noise: false
+  initial_threshold: 0.01
+  high_branch: true
+  use_diffusion: true
+DATASET:
+  dataset: New_PolypDateset
+  dataroot: ./dataset/New_PolypDateset/
+  ignore_index: 255
+  num_labels: 3
+  image_dir: null
+  category_names:
+    polyp: 1
+    instrument: 2
+TRAIN:
+  nepoch: 50
+  batch_size: 8
+  size:
+  - 576
+  - 720
+  num_workers: 0
+  eval_interval: 1
+  checkpoints_dir: checkpoints
+  seed: 42
+OPTIMIZER:
+  lr: 6.0e-05
+  weight_decay: 0.0001
+SCHEDULER:
+  warmup_epoch: 5
+  lr_warmup: linear
+  warmup_ratio: 1.0e-06

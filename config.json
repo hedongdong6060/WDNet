@@ -1,0 +1,57 @@
+{
+  "seed": 1701,
+  "initialization": "random",
+  "external_weights": false,
+  "model": "WaveletNet",
+  "base_channels": 16,
+  "steps": 4,
+  "sigma": 0.1,
+  "low": "RGB db2 LL",
+  "high": "luminance db2 LH HL HH",
+  "batch": 8,
+  "epochs": 120,
+  "early_stop": 120,
+  "lr": 6e-05,
+  "weight_decay": 0.0001,
+  "ema": 0.995,
+  "input_side": 384,
+  "validation_side": 384,
+  "selection": "max val foreground mIoU, 384 grid",
+  "loss": "cross entropy + pooled soft IoU + 0.2 frame soft IoU for present targets + 0.25 agreement where paired masks match",
+  "optimizer": "AdamW",
+  "classes": [
+    "background",
+    "polyp",
+    "instrument"
+  ],
+  "schedule": "cosine after 24 epochs to 10%",
+  "augmentation": "training camera jitter with pose override, horizontal flip, zoom and color jitter, train-only paired white balance and exposure drift, local glare, shutter blur, defocus, chroma loss, block artifacts and sensor noise",
+  "tool_aug": "training only, 35% chance of soft tool exposure factor 0.28-0.83",
+  "inference_low_norm": 0.75,
+  "sampling": "six training frames and two same-clip neighbors, shared geometry",
+  "temporal": {
+    "gaps": [
+      1,
+      3,
+      6
+    ],
+    "weight": 0.25
+  },
+  "pose": {
+    "rotation": 2.1,
+    "paired_photo": true
+  },
+  "cine": {
+    "light": 0.35,
+    "exposure": 0.16,
+    "temperature": 0.09,
+    "shake": 0.2,
+    "defocus": 0.15,
+    "compression": 0.25,
+    "noise": 0.2,
+    "max_length": 5.0,
+    "drift": 0.12
+  },
+  "polyp_weight": 1.2,
+  "partition": "threeway-952f173abb284c423f39c608fbdfc65b66dbd13e6eaa98b4a3e9654b443a094f"
+}
